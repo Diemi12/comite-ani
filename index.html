@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comité ANI · UP Guadalajara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: elegante, universitario, seguro; hecho por estudiantes capaces.
+   IDEA: un cartel de evento de la carrera, con el tablero de ajedrez del "juego económico".
+   PICTURE: tablero en perspectiva vino/oro con tres piezas: México, EE. UU. y China.
+   COLOUR and TYPE: vino #8a1538 dominante, oro #b8975a acento, blanco; Playfair Display + Inter.
+   LAYOUT: portada vino a todo lo ancho, compra en una columna tranquila, banda de acceso anticipado, galería, pie. */
+:root{color-scheme:light dark;
+--vino:#8a1538;--vino2:#5e0c25;--oro:#b8975a;--oro2:#d8bd85;
+--bg:light-dark(#ffffff,#170910);--ink:light-dark(#1e1216,#f4ecee);--soft:light-dark(#6b5a60,#c3b2b8);
+--card:light-dark(#ffffff,#22111a);--line:light-dark(#eadfe2,#3a2229);--field:light-dark(#faf6f7,#1c0d14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--vino2);color:#fff;padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.nav nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px;opacity:.9}
+.nav nav a:hover,.nav nav a:focus-visible{background:rgba(255,255,255,.1);opacity:1}
+.logo{display:block;height:44px;width:auto}
+/* hero */
+.hero{background:var(--vino);color:#fff;position:relative;overflow:hidden}
+.hero .lines{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{color:var(--oro2);font-weight:600;font-size:15px;margin:0 0 14px}
+.hero h1{font-size:clamp(40px,6vw,64px);margin-bottom:14px}
+.hero .sub{font-size:clamp(17px,2vw,20px);max-width:34em;margin:0 0 22px;color:#f3e3e7}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 22px;padding:0;list-style:none}
+.facts li{white-space:nowrap}.facts b{color:var(--oro2);font-weight:600}
+.speakers{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.speaker{background:rgba(255,255,255,.08);border:1px solid rgba(216,189,133,.35);border-radius:12px;padding:10px 14px}
+.speaker span{display:block;font-size:13px;color:#e6cfd5}
+.speaker strong{font-family:"Playfair Display",serif;font-size:18px;font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn-oro{background:var(--oro);color:#2a0b15}.btn-oro:hover{background:var(--oro2)}
+.btn-vino{background:var(--vino);color:#fff}.btn-vino:hover{background:var(--vino2)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.opt:focus-within{outline:3px solid var(--oro);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
+.pill i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.pill.mod{background:#f4ead6;color:#6d5320}.pill.low{background:#ffe1e1;color:#a3111f}.pill.out{background:#e6e0e2;color:#4d3b41}
+.pill.low i{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.cover{position:relative;margin:0;border-radius:20px;overflow:hidden;box-shadow:0 24px 40px rgba(30,0,10,.45);aspect-ratio:16/9;background:#3d0717}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .brand{position:absolute;left:12px;bottom:12px;background:rgba(42,11,21,.82);border:1px solid rgba(216,189,133,.5);border-radius:12px;padding:6px 10px;line-height:0}
+.cover .brand svg{height:34px;width:auto}
+.cover .upg{position:absolute;right:12px;top:12px;background:#b8975a;color:#2a0b15;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;white-space:nowrap}
+/* compra */
+.buy .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px)}
+.buy h2,.early h2,.gal h2{font-size:clamp(32px,4vw,44px);margin-bottom:12px}
+.lead{color:var(--soft);margin:0 0 18px;max-width:34em}
+.price{font-family:"Playfair Display",serif;font-size:52px;font-weight:700;color:var(--vino);line-height:1}
+:root[data-theme=dark] .price{color:var(--oro2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:var(--oro2)}}
+.price small{font:500 16px Inter,sans-serif;color:var(--soft)}
+.perks{list-style:none;padding:0;margin:20px 0}
+.perks li{padding:10px 0;border-top:1px solid var(--line)}
+.perks li:last-child{border-bottom:1px solid var(--line)}
+.raffle{background:linear-gradient(135deg,#2a0b15,#5e0c25);color:#fff;border-radius:16px;padding:18px 20px;margin-top:18px}
+.raffle strong{color:var(--oro2)}
+form.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:0 14px 40px rgba(94,12,37,.08)}
+.field{margin-bottom:18px}
+label.l{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input[type=text],input[type=tel],select{width:100%;min-height:48px;padding:10px 14px;font:16px Inter,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px}
+.hint{font-size:13px;color:var(--soft);margin-top:4px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{position:relative;display:block;border:1px solid var(--line);background:var(--field);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:48px}
+.opt input{position:absolute;opacity:0}
+.opt b{display:block;font-size:15px}.opt span{font-size:13px;color:var(--soft)}
+.opt:has(input:checked){border-color:var(--vino);background:light-dark(#fbeef1,#3a1220);box-shadow:inset 0 0 0 1px var(--vino)}
+.err{color:#c0182b;font-size:14px;min-height:20px;margin:4px 0 10px}
+.ok{display:none;text-align:center;padding:12px 4px}
+.ok.show{display:block}
+.ok h3{font-size:30px;margin:10px 0}
+.folio{display:inline-block;font:600 20px Inter,sans-serif;letter-spacing:.04em;background:var(--field);border:1px dashed var(--oro);border-radius:10px;padding:8px 16px;margin:6px 0 14px}
+.demo{font-size:13px;color:var(--soft);margin-top:12px}
+/* acceso anticipado */
+.early{background:var(--vino2);color:#fff;position:relative;overflow:hidden}
+.early .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.early .date{font-family:"Playfair Display",serif;font-size:clamp(40px,6vw,60px);color:var(--oro2);line-height:1;margin:6px 0 16px}
+.early p{color:#efdde2;max-width:32em}
+.early form.card{background:rgba(255,255,255,.06);border-color:rgba(216,189,133,.35);box-shadow:none;color:#fff}
+.early input[type=text],.early input[type=tel]{background:rgba(255,255,255,.95);color:#1e1216;border-color:transparent}
+.early .hint{color:#e0c9cf}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:4px 0 8px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--oro);flex:none}
+.early .err{color:#ffb3bd}
+/* galería */
+.gal .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.ctrl{display:flex;gap:8px}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.track figure{flex:0 0 min(78%,520px);margin:0;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--line);aspect-ratio:3/2}
+.track img{width:100%;height:100%;object-fit:cover;display:block}
+/* congreso */
+.cg-hero{background:var(--vino2);color:#fff;position:relative;overflow:hidden}
+.cg-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cg-hero h1{font-size:clamp(38px,5.5vw,58px);margin-bottom:14px}
+.cg-hero .sub{color:#efdde2;font-size:18px;max-width:32em;margin:0 0 14px}
+.cg-hero .theme{font-family:"Playfair Display",serif;font-style:italic;color:var(--oro2);font-size:20px;margin:0 0 20px}
+.cg-hero img{width:100%;border-radius:20px;display:block;box-shadow:0 24px 40px rgba(0,0,0,.35)}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.pillar svg{width:44px;height:44px;margin-bottom:10px}
+.pillar h3{font-size:22px;margin-bottom:8px}
+.pillar p{margin:0;color:var(--soft);font-size:15px}
+.days{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.days li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.days li:last-child{border-bottom:1px solid var(--line)}
+.days .d{font-family:"Playfair Display",serif;font-size:28px;color:var(--vino);line-height:1}
+.days .d small{display:block;font:500 13px Inter,sans-serif;color:var(--soft);margin-top:6px}
+.days h3{font-size:21px;margin-bottom:6px}.days p{margin:0;color:var(--soft)}
+:root[data-theme=dark] .days .d{color:var(--oro2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .days .d{color:var(--oro2)}}
+.thanks{color:var(--soft);font-size:15px;margin-top:18px}
+.cg-cta{background:var(--vino);color:#fff;text-align:center}
+.cg-cta h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:12px}
+.cg-cta p{max-width:36em;margin:0 auto 22px;color:#f3e3e7}
+.nav nav a[aria-current=page]{background:rgba(216,189,133,.18);color:var(--oro2)}
+@media(max-width:960px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.cg-hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.pillars{grid-template-columns:minmax(0,1fr)}.days li{grid-template-columns:minmax(0,1fr);gap:8px}}
+/* comprobante y panel */
+.upbox{text-align:left;background:var(--field);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px}
+.upbox input[type=file]{width:100%;font:15px Inter,sans-serif;padding:10px;border:1px dashed var(--oro);border-radius:12px;background:var(--card);color:var(--ink);min-height:48px}
+.upbox .done{color:#1f6b45;font-weight:600;margin:8px 0 0}
+.adm h1{font-size:clamp(32px,4vw,44px);margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat b{display:block;font-family:"Playfair Display",serif;font-size:36px;line-height:1;color:var(--vino)}
+.stat span{font-size:14px;color:var(--soft)}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--oro)}
+.adm h2{font-size:26px;margin:28px 0 12px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools input{max-width:320px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.tag.y{background:#e3f2ea;color:#1f6b45}.tag.p{background:#f4ead6;color:#6d5320}.tag.no{background:#eee6e8;color:#6b5a60}
+.lnk{background:none;border:0;color:var(--vino);font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:underline;padding:6px 0;min-height:32px}
+:root[data-theme=dark] .lnk,:root[data-theme=dark] .stat b{color:var(--oro2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lnk,:root:not([data-theme=light]) .stat b{color:var(--oro2)}}
+.small-btn{min-height:40px;padding:0 16px;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(20,4,10,.75);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal[hidden]{display:none}
+.modal .box{background:var(--card);border-radius:16px;padding:16px;max-width:min(720px,100%);max-height:90vh;overflow:auto}
+.modal img{max-width:100%;display:block;border-radius:8px;margin-top:10px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* nosotros / pie */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.about h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}
+.about p{color:var(--soft);max-width:34em}
+.about img{width:100%;border-radius:20px;display:block}
+footer{background:#2a0b15;color:#e9d7dc;padding:32px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.hero .wrap,.buy .wrap,.early .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}.nav nav a{padding:8px}.logo{height:38px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 270 64">
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#b8975a" stroke-width="1.6"/>
+      <circle cx="32" cy="32" r="25" fill="none" stroke="#b8975a" stroke-width=".6" opacity=".7"/>
+      <path d="M38 12 L50 12 L30 52 L18 52 Z" fill="#b8975a" opacity=".9"/>
+      <text x="32" y="42" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="30" fill="#fff">A</text>
+      <text x="74" y="25" font-family="Inter,sans-serif" font-weight="600" font-size="11.5" letter-spacing="4.2" fill="#d8bd85">COMITÉ</text>
+      <text x="72" y="54" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="32" fill="#fff"><tspan fill="#d8bd85">A</tspan>NI</text>
+      <line x1="136" y1="44" x2="246" y2="44" stroke="#b8975a" stroke-width=".8" opacity=".6"/>
+      <text x="138" y="56" font-family="Inter,sans-serif" font-size="8.5" fill="#e6cfd5">UP Guadalajara</text>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Comité ANI, inicio"><svg class="logo" viewBox="0 0 270 64" role="img" aria-label="Comité ANI"><use href="#logo"/></svg></a>
+    <nav aria-label="Secciones">
+      <a href="#boletos">Conversatorio</a>
+      <a href="#congreso" id="navCg">Global Business Congress</a>
+      <a href="#negociante">Día del Negociante</a>
+      <a href="#galeria">Galería</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div id="viewHome">
+<section class="band hero" id="inicio">
+  <svg class="lines" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#3d0717" stroke-width="3">
+      <path d="M-50 120 C 200 40, 380 200, 640 110 S 1050 40, 1260 140"/>
+      <path d="M-50 170 C 210 90, 400 250, 650 160 S 1060 90, 1260 190"/>
+      <path d="M-50 220 C 220 140, 420 300, 660 210 S 1070 140, 1260 240"/>
+      <path d="M-50 470 C 180 400, 360 560, 600 480 S 1000 400, 1260 500"/>
+      <path d="M-50 520 C 190 450, 370 610, 610 530 S 1010 450, 1260 550"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div>
+      <p class="kicker">Conversatorio Económico · Comité ANI</p>
+      <h1>México entre gigantes</h1>
+      <p class="sub">Estados Unidos aprieta, China avanza y el T-MEC está en juego. ¿Dónde queda México y qué significa para los negocios que vas a construir? Dos economistas, una conversación sin rodeos.</p>
+      <ul class="facts">
+        <li><b>Miércoles 4 de febrero, 2027</b></li>
+        <li><b>6:30 p. m.</b></li>
+        <li><b>Aula Magna</b> · UP Guadalajara</li>
+      </ul>
+      <div class="speakers">
+        <div class="speaker"><span>Ponente</span><strong>Israel Macías</strong></div>
+        <div class="speaker"><span>Ponente</span><strong>Nora Ampudia</strong></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-oro" href="#boletos">Adquiere tu boleto</a>
+        <span class="pill mod" id="heroPill"><i></i><span>Disponibilidad moderada</span></span>
+      </div>
+    </div>
+    <figure class="cover">
+      <img src="img/portada.jpg" alt="Collage de Estados Unidos, México y China con las banderas de los tres países y un puerto de contenedores" width="1600" height="900">
+      <figcaption class="brand"><svg viewBox="0 0 270 64" role="img" aria-label="Comité ANI"><use href="#logo"/></svg></figcaption>
+      <span class="upg">Universidad Panamericana · Guadalajara</span>
+    </figure>
+  </div>
+</section>
+
+<section class="band buy" id="boletos">
+  <div class="wrap">
+    <div>
+      <h2>Aparta tu lugar</h2>
+      <p class="lead">Solo hay 104 lugares en el Aula Magna. Registra tu boleto, elige a la persona del Comité que te lo vendió y escoge cómo vas a pagar.</p>
+      <div class="price">$97 <small>MXN por persona</small></div>
+      <div style="margin-top:14px"><span class="pill mod" id="buyPill"><i></i><span>Disponibilidad moderada</span></span></div>
+      <ul class="perks">
+        <li>Conversatorio con Israel Macías y Nora Ampudia</li>
+        <li>Coffee break y networking al terminar</li>
+        <li>Lista de asistencia al llegar: trae tu credencial UP</li>
+      </ul>
+      <div class="raffle"><strong>Paga por transferencia y entras a la rifa</strong> de una tarjeta de regalo de Amazon de $500.</div>
+    </div>
+
+    <form class="card" id="ticketForm" novalidate>
+      <div id="ticketFields">
+        <div class="field"><label class="l" for="tId">ID UP</label><input type="text" id="tId" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Ej. 0280720"><div class="hint">Un boleto por ID.</div></div>
+        <div class="field"><label class="l" for="tName">Nombre completo</label><input type="text" id="tName" autocomplete="name" maxlength="90"></div>
+        <div class="field"><label class="l" for="tSeller">¿Quién te vendió tu boleto?</label><select id="tSeller"><option value="">Elige a tu vendedor</option></select></div>
+        <div class="field"><span class="l" id="carLbl">Carrera</span>
+          <div class="opts" role="radiogroup" aria-labelledby="carLbl">
+            <label class="opt"><input type="radio" name="car" value="ANI"><b>ANI</b><span>Administración y Negocios Internacionales</span></label>
+            <label class="opt"><input type="radio" name="car" value="Otra carrera"><b>Otra carrera</b><span>Todas son bienvenidas</span></label>
+          </div>
+        </div>
+        <div class="field"><span class="l" id="payLbl">¿Cómo vas a pagar?</span>
+          <div class="opts" role="radiogroup" aria-labelledby="payLbl">
+            <label class="opt"><input type="radio" name="pay" value="Transferencia"><b>Transferencia</b><span>Participas en la rifa Amazon $500</span></label>
+            <label class="opt"><input type="radio" name="pay" value="Pago en el lugar"><b>Pago en el lugar</b><span>Pagas $97 al llegar</span></label>
+          </div>
+        </div>
+        <p class="err" id="tErr" role="alert"></p>
+        <button class="btn btn-vino" type="submit" id="tBtn" style="width:100%">Adquiere tu boleto</button>
+      </div>
+      <div class="ok" id="tOk" aria-live="polite">
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#8a1538"/><path d="M17 29l7 7 15-16" fill="none" stroke="#d8bd85" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>¡Tu lugar está apartado!</h3>
+        <div class="folio" id="tFolio"></div>
+        <p id="tNext" class="lead" style="margin:0 auto 16px"></p>
+        <div class="upbox" id="upBox" hidden>
+          <label class="l" for="tFile">Sube tu comprobante de transferencia</label>
+          <input type="file" id="tFile" accept="image/*">
+          <div class="hint">Foto o captura de pantalla de tu transferencia. Con tu comprobante quedas dentro de la rifa.</div>
+          <p class="err" id="upErr" role="alert"></p>
+          <button class="btn btn-vino" type="button" id="upBtn" style="width:100%">Enviar comprobante</button>
+          <p class="done" id="upOk" hidden>Comprobante recibido. Ya estás participando en la rifa.</p>
+        </div>
+        <button class="btn btn-oro" type="button" id="tAgain">Registrar otro boleto</button>
+      </div>
+      <p class="demo" id="demoNote" hidden>Vista de prueba: los registros se guardan solo en este navegador.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band early" id="negociante">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Acceso anticipado</p>
+      <h2>Día del Negociante 2027</h2>
+      <div class="date">13 de mayo</div>
+      <p>El evento más grande del Comité ANI regresa con más nivel: conferencias, networking, marcas y experiencia social en el campus. Regístrate y te avisamos a tu celular antes que a nadie cuando salgan los ponentes y los boletos.</p>
+    </div>
+    <form class="card" id="earlyForm" novalidate>
+      <div id="earlyFields">
+        <div class="field"><label class="l" for="eName">Nombre completo</label><input type="text" id="eName" autocomplete="name" maxlength="90"></div>
+        <div class="field"><label class="l" for="ePhone">Celular</label><input type="tel" id="ePhone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="10 dígitos"><div class="hint">Solo lo usaremos para avisos del Día del Negociante.</div></div>
+        <label class="check"><input type="checkbox" id="eOk"> Acepto recibir notificaciones del Comité ANI en este número.</label>
+        <p class="err" id="eErr" role="alert"></p>
+        <button class="btn btn-oro" type="submit" style="width:100%">Quiero acceso anticipado</button>
+      </div>
+      <div class="ok" id="eDone" aria-live="polite">
+        <h3>¡Ya estás en la lista!</h3>
+        <p>Te escribiremos antes del lanzamiento de boletos.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band gal" id="galeria">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Así se viven nuestros eventos</h2><p class="lead" style="margin:0">Conferencias, paneles y congresos organizados y vividos por el Comité ANI.</p></div>
+      <div class="ctrl"><button type="button" id="prev" aria-label="Foto anterior">‹</button><button type="button" id="next" aria-label="Foto siguiente">›</button></div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Galería de fotos"></div>
+  </div>
+</section>
+
+<section class="band about" id="nosotros">
+  <div class="wrap">
+    <img src="img/congreso-grupo.jpg" alt="Integrantes del Comité ANI en un congreso" loading="lazy">
+    <div>
+      <h2>Somos el Comité ANI</h2>
+      <p>El Comité de Alumnos de Administración y Negocios Internacionales de la Universidad Panamericana, Campus Guadalajara. Trabajamos por proyectos: cada evento lo construye un equipo de estudiantes que se hace cargo de él de principio a fin.</p>
+      <p><a href="#congreso">Mira cómo nos fue en el Global Business Congress →</a></p>
+      <p>Este semestre: Conversatorio Económico (4 de febrero), Bazar ANI (9 de marzo) y Día del Negociante (13 de mayo).</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div id="viewCongreso" hidden>
+<section class="band cg-hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Global Business Congress · Ciudad de México · Octubre 2026</p>
+      <h1>Así nos fue en CDMX</h1>
+      <p class="theme">“Fronteras inteligentes: estrategias y liderazgo para el nuevo orden comercial”</p>
+      <p class="sub">Alumnos de ANI Guadalajara viajamos al Global Business Congress y regresamos con más de lo que llevábamos: ideas, contactos, amistades y muchas historias que contar.</p>
+      <a class="btn btn-oro" href="#negociante">Quiero acceso anticipado al Día del Negociante</a>
+    </div>
+    <img src="img/congreso-grupo.jpg" alt="Alumnos de ANI Guadalajara en el Global Business Congress">
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 style="font-size:clamp(30px,4vw,42px);margin-bottom:10px">Mucho más que conferencias</h2>
+    <p class="lead">Tres días intensos en los que aprendimos, convivimos y nos la pasamos increíble.</p>
+    <div class="pillars">
+      <article class="pillar"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#8a1538"/><path d="M12 17l10-5 10 5-10 5z M16 19v6c3 3 9 3 12 0v-6" fill="none" stroke="#d8bd85" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>Aprendizaje</h3><p>Ponencia del Embajador de Marruecos, panel con Arturo Damm, Macarena Rivas y Steve Saldaña, panel de Alumni y la conferencia de sostenibilidad de Rosa María Abascal.</p></article>
+      <article class="pillar"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#8a1538"/><path d="M15 13h14v6a7 7 0 0 1-14 0z M22 26v5 M17 32h10 M15 15h-3v2a4 4 0 0 0 4 4 M29 15h3v2a4 4 0 0 1-4 4" fill="none" stroke="#d8bd85" stroke-width="2.2" stroke-linecap="round"/></svg><h3>Reto de casos</h3><p>Cada equipo trabajó un caso de negocios, lo expuso al día siguiente y cerramos con la premiación.</p></article>
+      <article class="pillar"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#8a1538"/><path d="M12 31V17l10-5 10 5v14 M12 31h20 M17 31v-8h10v8 M16 19h12" fill="none" stroke="#d8bd85" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>Empresa y ciudad</h3><p>Tour por la Ciudad de México y visita empresarial a Liverpool, con recorrido operativo y conferencia dentro de la empresa.</p></article>
+      <article class="pillar"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#8a1538"/><path d="M15 12l2 10a5 5 0 0 0 10 0l2-10z M22 27v6 M18 33h8 M31 13l2-2 M33 17h3 M12 13l-2-2" fill="none" stroke="#d8bd85" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Convivencia y fiesta</h3><p>Desayunos por equipo, tardes libres en la ciudad y, sí, también hubo fiesta. Volvimos como un equipo mucho más unido.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="font-size:clamp(28px,3.6vw,38px);margin-bottom:16px">Los tres días</h2>
+    <ol class="days">
+      <li><div class="d">Día 1<small>Miércoles 28 de octubre</small></div><div><h3>Comercio global y geopolítica</h3><p>Kit de bienvenida, desayuno de integración por equipos, ponencia del Embajador de Marruecos, recorrido de stands y el panel con Arturo Damm, Macarena Rivas y Steve Saldaña. Al cierre, cada equipo recibió su caso.</p></div></li>
+      <li><div class="d">Día 2<small>Jueves 29 de octubre</small></div><div><h3>Liderazgo, paneles y casos</h3><p>Panel de Alumni, dinámica interactiva, conferencia de sostenibilidad con Rosa María Abascal, exposición de casos por equipo y premiación.</p></div></li>
+      <li><div class="d">Día 3<small>Viernes 30 de octubre</small></div><div><h3>Ciudad y empresa</h3><p>Tour por la Ciudad de México y visita a Liverpool: recorrido operativo y conferencia en la empresa.</p></div></li>
+    </ol>
+    <p class="thanks">Gracias a Santiago, Lisania, Luz Elena, Galia y Diego Leija, que se encargaron de la logística, la promoción y la organización del viaje.</p>
+  </div>
+</section>
+
+<section class="band gal" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Galería del congreso</h2></div>
+      <div class="ctrl"><button type="button" id="cgPrev" aria-label="Foto anterior">‹</button><button type="button" id="cgNext" aria-label="Foto siguiente">›</button></div>
+    </div>
+    <div class="track" id="cgTrack" tabindex="0" aria-label="Galería del Global Business Congress"></div>
+  </div>
+</section>
+
+<section class="band cg-cta">
+  <h2>Que no te lo cuenten</h2>
+  <p>El próximo gran evento del Comité ANI es el Día del Negociante, el 13 de mayo de 2027. Regístrate al acceso anticipado y te avisamos a tu celular antes que a nadie.</p>
+  <a class="btn btn-oro" href="#negociante">Registrarme al acceso anticipado</a>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 270 64" role="img" aria-label="Comité ANI"><use href="#logo"/></svg>
+    <span>Comité de Alumnos ANI 2026-2027 · Universidad Panamericana, Campus Guadalajara</span>
+  </div>
+</footer>
+
+<script>
+{
+/* Pega aquí la URL de la aplicación web de Apps Script (termina en /exec). Vacía = modo de prueba. */
+const API = "";
+const CAP = 104, LOW = 50, PRICE = 97;
+const SELLERS = ["Diego Efraín González Marroquín","Jesús Salomón Quiñones Ochoa","Valentina Galaviz Buelna","Diego Alejandro Leija Massaky","Diego Rafael Rivera Hernández","Lisania Guadalupe Romo Delgadillo","Giovanni Alberto Barrios Saglimbeni","Santiago Acosta López","Anne Nicole Seefoo Acuña","Luz Elena Clemente Espinoza","Valeria Magaña Torres","Galia Fernanda Garibay Ríos","Natalia Guzmán Quintero","Sofía Villarejo Ruiz"];
+const CG_PHOTOS = [["congreso-grupo","Alumnos de ANI en el congreso"],["aula-magna","Ponencia en el auditorio"],["conferencia","Conferencia durante el congreso"]];
+const PHOTOS = [["panel-negociante","Panel en el Día del Negociante"],["aula-magna","Conferencia en el Aula Magna"],["panel","Panel con invitados"],["conferencia","Conferencia con alumnos"],["ponente","Ponente frente al auditorio"],["congreso-grupo","Comité ANI en un congreso"]];
+const $ = id => document.getElementById(id);
+
+/* vendedores y galerías */
+const sel = $("tSeller");
+SELLERS.forEach(n => { const o = document.createElement("option"); o.value = n; o.textContent = n; sel.appendChild(o); });
+const fig = ([f, a]) => `<figure><img src="img/${f}.jpg" alt="${a}" loading="lazy"></figure>`;
+$("track").innerHTML = PHOTOS.map(fig).join("");
+$("cgTrack").innerHTML = CG_PHOTOS.map(fig).join("");
+function carousel(tr, prev, next) {
+  const t = $(tr), step = d => { const f = t.querySelector("figure"); t.scrollBy({left: d * ((f ? f.clientWidth : 300) + 16), behavior: "smooth"}); };
+  $(prev).addEventListener("click", () => step(-1)); $(next).addEventListener("click", () => step(1));
+  t.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+}
+carousel("track", "prev", "next"); carousel("cgTrack", "cgPrev", "cgNext");
+
+/* vistas: inicio y congreso */
+function route() {
+  const h = location.hash.slice(1), cg = h === "congreso";
+  $("viewHome").hidden = cg; $("viewCongreso").hidden = !cg;
+  if (cg) { $("navCg").setAttribute("aria-current", "page"); window.scrollTo(0, 0); }
+  else { $("navCg").removeAttribute("aria-current"); const el = h && document.getElementById(h); if (el) el.scrollIntoView(); }
+}
+window.addEventListener("hashchange", route);
+
+/* disponibilidad */
+let sold = 0, lastTicket = null;
+function paint() {
+  const st = sold >= CAP ? ["out","Agotado"] : sold >= LOW ? ["low","Casi nula · por agotarse"] : ["mod","Disponibilidad moderada"];
+  for (const p of [$("heroPill"), $("buyPill")]) { p.className = "pill " + st[0]; p.lastElementChild.textContent = st[1]; }
+  const b = $("tBtn"); b.disabled = sold >= CAP; b.textContent = sold >= CAP ? "Boletos agotados" : "Adquiere tu boleto";
+}
+
+/* conexión: Apps Script o, sin URL, este navegador */
+const local = {
+  read(k) { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch { return {}; } },
+  write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+async function post(body) {
+  const r = await fetch(API, { method: "POST", body: JSON.stringify(body) });
+  return r.json();
+}
+async function refresh() {
+  if (!API) { sold = Object.keys(local.read("ani_boletos")).length; return paint(); }
+  try { const r = await (await fetch(API)).json(); if (typeof r.vendidos === "number") { sold = r.vendidos; paint(); } } catch {}
+}
+if (!API) $("demoNote").hidden = false;
+setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+
+/* compra */
+const MSG = { duplicado: "Ese ID ya tiene un boleto registrado. Si es un error, contacta a tu vendedor.", agotado: "Lo sentimos, los boletos se agotaron.", datos: "Revisa que todos tus datos estén completos." };
+$("ticketForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const id = $("tId").value.replace(/[^0-9A-Za-z]/g, "").slice(0, 12), name = $("tName").value.trim().replace(/\s+/g, " "), seller = sel.value;
+  const car = (document.querySelector("input[name=car]:checked") || {}).value, pay = (document.querySelector("input[name=pay]:checked") || {}).value;
+  const err = $("tErr"); err.textContent = "";
+  if (id.length < 4) return err.textContent = "Escribe tu ID UP.";
+  if (name.split(" ").length < 2) return err.textContent = "Escribe tu nombre completo.";
+  if (!seller) return err.textContent = "Elige a la persona que te vendió el boleto.";
+  if (!car) return err.textContent = "Elige tu carrera.";
+  if (!pay) return err.textContent = "Elige cómo vas a pagar.";
+  if (sold >= CAP) return err.textContent = MSG.agotado;
+  const btn = $("tBtn"); btn.disabled = true; btn.textContent = "Registrando…";
+  try {
+    let r;
+    if (API) r = await post({ tipo: "boleto", id, nombre: name, vendedor: seller, carrera: car, pago: pay });
+    else {
+      const all = local.read("ani_boletos");
+      r = all[id] ? { ok: false, error: "duplicado" } : Object.keys(all).length >= CAP ? { ok: false, error: "agotado" } : (all[id] = { id, nombre: name, vendedor: seller, carrera: car, pago: pay }, local.write("ani_boletos", all), { ok: true, vendidos: Object.keys(all).length });
+    }
+    if (!r.ok) throw new Error(r.error);
+    if (typeof r.vendidos === "number") sold = r.vendidos;
+    lastTicket = { id, pay };
+    $("tFolio").textContent = "CNV-" + id;
+    $("tNext").textContent = pay === "Transferencia"
+      ? `${seller} te compartirá los datos para transferir $${PRICE}. Cuando transfieras, sube aquí tu comprobante y quedas dentro de la rifa de la tarjeta Amazon de $500.`
+      : `Paga $${PRICE} al llegar al Aula Magna el 4 de febrero. Trae tu credencial y llega con tiempo para firmar la lista de asistencia.`;
+    $("upBox").hidden = pay !== "Transferencia"; $("upOk").hidden = true; $("upErr").textContent = ""; $("upBtn").hidden = false; $("tFile").value = "";
+    $("ticketFields").hidden = true; $("tOk").classList.add("show");
+  } catch (x) {
+    err.textContent = MSG[x.message] || "No se pudo registrar tu boleto. Revisa tu conexión e intenta de nuevo.";
+  } finally { paint(); }
+});
+$("tAgain").addEventListener("click", () => { $("ticketForm").reset(); $("tOk").classList.remove("show"); $("ticketFields").hidden = false; $("tId").focus(); });
+
+/* comprobante de transferencia */
+async function shrink(file) {
+  const bmp = await createImageBitmap(file);
+  let max = 1600, q = 0.8;
+  for (let i = 0; i < 6; i++) {
+    const k = Math.min(1, max / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const url = c.toDataURL("image/jpeg", q);
+    if (url.length < 2500000) return url;
+    max = Math.round(max * 0.8); q = Math.max(0.5, q - 0.08);
+  }
+  throw new Error("pesada");
+}
+$("upBtn").addEventListener("click", async () => {
+  const f = $("tFile").files[0], err = $("upErr"); err.textContent = "";
+  if (!lastTicket) return;
+  if (!f) return err.textContent = "Elige la foto o captura de tu comprobante.";
+  if (!f.type.startsWith("image/")) return err.textContent = "Sube una imagen (foto o captura de pantalla).";
+  const btn = $("upBtn"); btn.disabled = true; btn.textContent = "Subiendo…";
+  try {
+    const img = await shrink(f);
+    if (API) { const r = await post({ tipo: "comprobante", id: lastTicket.id, imagen: img }); if (!r.ok) throw new Error(r.error); }
+    else { const c = local.read("ani_comp"); c[lastTicket.id] = img.length; local.write("ani_comp", c); }
+    $("upOk").hidden = false; btn.hidden = true;
+  } catch (x) {
+    err.textContent = x.message === "pesada" ? "La imagen es muy pesada. Prueba con una captura de pantalla." : "No se pudo subir tu comprobante. Intenta de nuevo o mándaselo a tu vendedor.";
+  } finally { btn.disabled = false; btn.textContent = "Enviar comprobante"; }
+});
+
+/* acceso anticipado Día del Negociante */
+$("earlyForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("eName").value.trim().replace(/\s+/g, " "), phone = $("ePhone").value.replace(/\D/g, "");
+  const err = $("eErr"); err.textContent = "";
+  if (name.split(" ").length < 2) return err.textContent = "Escribe tu nombre completo.";
+  if (phone.length !== 10) return err.textContent = "Escribe tu celular a 10 dígitos.";
+  if (!$("eOk").checked) return err.textContent = "Necesitamos tu autorización para enviarte avisos.";
+  try {
+    if (API) { const r = await post({ tipo: "preregistro", nombre: name, celular: phone, acepta: true }); if (!r.ok) throw new Error(r.error); }
+    else { const all = local.read("ani_pre"); all[phone] = name; local.write("ani_pre", all); }
+    $("earlyFields").hidden = true; $("eDone").classList.add("show");
+  } catch { err.textContent = "No se pudo guardar tu registro. Intenta de nuevo."; }
+});
+
+paint();
+route();
+refresh();
+}
+</script>
+
+</body>
+</html>
