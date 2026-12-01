@@ -255,7 +255,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <li>Coffee break y networking al terminar</li>
         <li>Lista de asistencia al llegar: trae tu credencial UP</li>
       </ul>
-      <div class="raffle"><strong>Paga con Mercado Pago, sube tu comprobante y entras a la rifa</strong> de una tarjeta de regalo de Amazon de $500.</div>
+      <div class="raffle" id="raffleBox"><strong>Paga con Mercado Pago y sube tu comprobante a más tardar el 31 de enero</strong> y entras a la rifa de una tarjeta de regalo de Amazon de $500.</div>
     </div>
 
     <form class="card" id="ticketForm" novalidate>
@@ -285,7 +285,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
           <div class="hint" id="mpLink" style="margin:-8px 0 16px;overflow-wrap:anywhere">Si no se abre, entra a mpago.la/2YzW4he</div>
           <label class="l" for="tFile">Cuando pagues, sube tu comprobante</label>
           <input type="file" id="tFile" accept="image/*">
-          <div class="hint">Captura de pantalla del pago en Mercado Pago. Tu lugar queda confirmado cuando el Comité verifica el pago, y con tu comprobante entras a la rifa.</div>
+          <div class="hint">Captura de pantalla del pago en Mercado Pago. Tu lugar queda confirmado cuando el Comité verifica el pago.<span id="rifaHint"> Si lo subes a más tardar el 31 de enero, entras a la rifa.</span></div>
           <p class="err" id="upErr" role="alert"></p>
           <button class="btn btn-vino" type="button" id="upBtn" style="width:100%">Enviar comprobante</button>
           <p class="done" id="upOk" hidden>Comprobante recibido. Ya estás participando en la rifa; te confirmaremos el pago.</p>
@@ -413,6 +413,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 /* Pega aquí la URL de la aplicación web de Apps Script (termina en /exec). Vacía = modo de prueba. */
 const API = "https://script.google.com/macros/s/AKfycbyVacunm0G3JbUc_IjH79IYYhfypXh757L6pjngxHexuAQLUB5RVwtPeJb3zFSPlMxo/exec";
 let CAP = 80; const LOW = 50, PRICE = 97;
+const RIFA_HASTA = new Date("2027-01-31T23:59:59-06:00"), rifaAbierta = () => new Date() <= RIFA_HASTA;
 const SELLERS = ["Diego Efraín González Marroquín","Jesús Salomón Quiñones Ochoa","Valentina Galaviz Buelna","Diego Alejandro Leija Massaky","Diego Rafael Rivera Hernández","Lisania Guadalupe Romo Delgadillo","Giovanni Alberto Barrios Saglimbeni","Santiago Acosta López","Anne Nicole Seefoo Acuña","Luz Elena Clemente Espinoza","Valeria Magaña Torres","Galia Fernanda Garibay Ríos","Natalia Guzmán Quintero","Sofía Villarejo Ruiz"];
 const CG_PHOTOS = [["congreso-grupo","Alumnos de ANI en el congreso"],["aula-magna","Ponencia en el auditorio"],["conferencia","Conferencia durante el congreso"]];
 const PHOTOS = [["panel-negociante","Panel en el Día del Negociante"],["aula-magna","Conferencia en el auditorio"],["panel","Panel con invitados"],["conferencia","Conferencia con alumnos"],["ponente","Ponente frente al auditorio"],["congreso-grupo","Comité ANI en un congreso"]];
@@ -519,8 +520,10 @@ $("upBtn").addEventListener("click", async () => {
   const btn = $("upBtn"); btn.disabled = true; btn.textContent = "Subiendo…";
   try {
     const img = await shrink(f);
-    if (API) { const r = await post({ tipo: "comprobante", id: lastTicket.id, imagen: img }); if (!r.ok) throw new Error(r.error); }
+    let enRifa = rifaAbierta();
+    if (API) { const r = await post({ tipo: "comprobante", id: lastTicket.id, imagen: img }); if (!r.ok) throw new Error(r.error); if (typeof r.rifa === "boolean") enRifa = r.rifa; }
     else { const c = local.read("ani_comp"); c[lastTicket.id] = img.length; local.write("ani_comp", c); }
+    $("upOk").textContent = enRifa ? "Comprobante recibido. Ya estás participando en la rifa; te confirmaremos el pago." : "Comprobante recibido. Te confirmaremos tu pago.";
     $("upOk").hidden = false; btn.hidden = true;
   } catch (x) {
     err.textContent = x.message === "pesada" ? "La imagen es muy pesada. Prueba con una captura de pantalla." : "No se pudo subir tu comprobante. Intenta de nuevo o mándaselo a tu vendedor.";
@@ -542,6 +545,7 @@ $("earlyForm").addEventListener("submit", async e => {
   } catch { err.textContent = "No se pudo guardar tu registro. Intenta de nuevo."; }
 });
 
+if (!rifaAbierta()) { $("raffleBox").hidden = true; $("rifaHint").hidden = true; }
 paint();
 try { history.scrollRestoration = "manual"; } catch {}
 if (location.hash && location.hash !== "#congreso") history.replaceState(null, "", location.pathname + location.search);
