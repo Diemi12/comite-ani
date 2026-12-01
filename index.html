@@ -224,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <ul class="facts">
         <li><b>Miércoles 4 de febrero, 2027</b></li>
         <li><b>6:30 p. m.</b></li>
-        <li><b>Aula Magna</b> · UP Guadalajara</li>
+        <li><b>Terraza de Rectoría</b> · UP Guadalajara</li>
       </ul>
       <div class="speakers">
         <div class="speaker"><span>Ponente</span><strong>Israel Macías</strong></div>
@@ -247,7 +247,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div class="wrap">
     <div>
       <h2>Aparta tu lugar</h2>
-      <p class="lead">Solo hay 104 lugares en el Aula Magna. Registra tu boleto, elige a la persona del Comité que te lo vendió y escoge cómo vas a pagar.</p>
+      <p class="lead">Solo hay 80 lugares en la Terraza de Rectoría. Registra tu boleto, elige a la persona del Comité que te lo vendió y paga en línea con Mercado Pago.</p>
       <div class="price">$97 <small>MXN por persona</small></div>
       <div style="margin-top:14px"><span class="pill mod" id="buyPill"><i></i><span>Disponibilidad moderada</span></span></div>
       <ul class="perks">
@@ -255,7 +255,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <li>Coffee break y networking al terminar</li>
         <li>Lista de asistencia al llegar: trae tu credencial UP</li>
       </ul>
-      <div class="raffle"><strong>Paga por transferencia y entras a la rifa</strong> de una tarjeta de regalo de Amazon de $500.</div>
+      <div class="raffle"><strong>Paga con Mercado Pago, sube tu comprobante y entras a la rifa</strong> de una tarjeta de regalo de Amazon de $500.</div>
     </div>
 
     <form class="card" id="ticketForm" novalidate>
@@ -269,11 +269,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
             <label class="opt"><input type="radio" name="car" value="Otra carrera"><b>Otra carrera</b><span>Todas son bienvenidas</span></label>
           </div>
         </div>
-        <div class="field"><span class="l" id="payLbl">¿Cómo vas a pagar?</span>
-          <div class="opts" role="radiogroup" aria-labelledby="payLbl">
-            <label class="opt"><input type="radio" name="pay" value="Transferencia"><b>Transferencia</b><span>Participas en la rifa Amazon $500</span></label>
-            <label class="opt"><input type="radio" name="pay" value="Pago en el lugar"><b>Pago en el lugar</b><span>Pagas $97 al llegar</span></label>
-          </div>
+        <div class="field"><span class="l">Pago</span>
+          <div class="hint" style="font-size:15px">Al registrarte te llevamos a Mercado Pago para pagar $97 con tarjeta, saldo de Mercado Pago o efectivo en tienda.</div>
         </div>
         <p class="err" id="tErr" role="alert"></p>
         <button class="btn btn-vino" type="submit" id="tBtn" style="width:100%">Adquiere tu boleto</button>
@@ -284,12 +281,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <div class="folio" id="tFolio"></div>
         <p id="tNext" class="lead" style="margin:0 auto 16px"></p>
         <div class="upbox" id="upBox" hidden>
-          <label class="l" for="tFile">Sube tu comprobante de transferencia</label>
+          <a class="btn btn-oro" id="mpBtn" href="https://mpago.la/2YzW4he" target="_blank" rel="noopener" style="width:100%;margin-bottom:16px">Pagar $97 con Mercado Pago</a>
+          <div class="hint" id="mpLink" style="margin:-8px 0 16px;overflow-wrap:anywhere">Si no se abre, entra a mpago.la/2YzW4he</div>
+          <label class="l" for="tFile">Cuando pagues, sube tu comprobante</label>
           <input type="file" id="tFile" accept="image/*">
-          <div class="hint">Foto o captura de pantalla de tu transferencia. Con tu comprobante quedas dentro de la rifa.</div>
+          <div class="hint">Captura de pantalla del pago en Mercado Pago. Tu lugar queda confirmado cuando el Comité verifica el pago, y con tu comprobante entras a la rifa.</div>
           <p class="err" id="upErr" role="alert"></p>
           <button class="btn btn-vino" type="button" id="upBtn" style="width:100%">Enviar comprobante</button>
-          <p class="done" id="upOk" hidden>Comprobante recibido. Ya estás participando en la rifa.</p>
+          <p class="done" id="upOk" hidden>Comprobante recibido. Ya estás participando en la rifa; te confirmaremos el pago.</p>
         </div>
         <button class="btn btn-oro" type="button" id="tAgain">Registrar otro boleto</button>
       </div>
@@ -413,10 +412,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 {
 /* Pega aquí la URL de la aplicación web de Apps Script (termina en /exec). Vacía = modo de prueba. */
 const API = "https://script.google.com/macros/s/AKfycbyVacunm0G3JbUc_IjH79IYYhfypXh757L6pjngxHexuAQLUB5RVwtPeJb3zFSPlMxo/exec";
-const CAP = 104, LOW = 50, PRICE = 97;
+let CAP = 80; const LOW = 50, PRICE = 97;
 const SELLERS = ["Diego Efraín González Marroquín","Jesús Salomón Quiñones Ochoa","Valentina Galaviz Buelna","Diego Alejandro Leija Massaky","Diego Rafael Rivera Hernández","Lisania Guadalupe Romo Delgadillo","Giovanni Alberto Barrios Saglimbeni","Santiago Acosta López","Anne Nicole Seefoo Acuña","Luz Elena Clemente Espinoza","Valeria Magaña Torres","Galia Fernanda Garibay Ríos","Natalia Guzmán Quintero","Sofía Villarejo Ruiz"];
 const CG_PHOTOS = [["congreso-grupo","Alumnos de ANI en el congreso"],["aula-magna","Ponencia en el auditorio"],["conferencia","Conferencia durante el congreso"]];
-const PHOTOS = [["panel-negociante","Panel en el Día del Negociante"],["aula-magna","Conferencia en el Aula Magna"],["panel","Panel con invitados"],["conferencia","Conferencia con alumnos"],["ponente","Ponente frente al auditorio"],["congreso-grupo","Comité ANI en un congreso"]];
+const PHOTOS = [["panel-negociante","Panel en el Día del Negociante"],["aula-magna","Conferencia en el auditorio"],["panel","Panel con invitados"],["conferencia","Conferencia con alumnos"],["ponente","Ponente frente al auditorio"],["congreso-grupo","Comité ANI en un congreso"]];
 const $ = id => document.getElementById(id);
 
 /* vendedores y galerías */
@@ -460,7 +459,7 @@ async function post(body) {
 }
 async function refresh() {
   if (!API) { sold = Object.keys(local.read("ani_boletos")).length; return paint(); }
-  try { const r = await (await fetch(API)).json(); if (typeof r.vendidos === "number") { sold = r.vendidos; paint(); } } catch {}
+  try { const r = await (await fetch(API)).json(); if (typeof r.cupo === "number") CAP = r.cupo; if (typeof r.vendidos === "number") { sold = r.vendidos; paint(); } } catch {}
 }
 if (!API) $("demoNote").hidden = false;
 setInterval(() => { if (!document.hidden) refresh(); }, 60000);
@@ -470,13 +469,12 @@ const MSG = { duplicado: "Ese ID ya tiene un boleto registrado. Si es un error, 
 $("ticketForm").addEventListener("submit", async e => {
   e.preventDefault();
   const id = $("tId").value.replace(/[^0-9A-Za-z]/g, "").slice(0, 12), name = $("tName").value.trim().replace(/\s+/g, " "), seller = sel.value;
-  const car = (document.querySelector("input[name=car]:checked") || {}).value, pay = (document.querySelector("input[name=pay]:checked") || {}).value;
+  const car = (document.querySelector("input[name=car]:checked") || {}).value, pay = "Mercado Pago";
   const err = $("tErr"); err.textContent = "";
   if (id.length < 4) return err.textContent = "Escribe tu ID UP.";
   if (name.split(" ").length < 2) return err.textContent = "Escribe tu nombre completo.";
   if (!seller) return err.textContent = "Elige a la persona que te vendió el boleto.";
   if (!car) return err.textContent = "Elige tu carrera.";
-  if (!pay) return err.textContent = "Elige cómo vas a pagar.";
   if (sold >= CAP) return err.textContent = MSG.agotado;
   const btn = $("tBtn"); btn.disabled = true; btn.textContent = "Registrando…";
   try {
@@ -490,10 +488,8 @@ $("ticketForm").addEventListener("submit", async e => {
     if (typeof r.vendidos === "number") sold = r.vendidos;
     lastTicket = { id, pay };
     $("tFolio").textContent = "CNV-" + id;
-    $("tNext").textContent = pay === "Transferencia"
-      ? `${seller} te compartirá los datos para transferir $${PRICE}. Cuando transfieras, sube aquí tu comprobante y quedas dentro de la rifa de la tarjeta Amazon de $500.`
-      : `Paga $${PRICE} al llegar al Aula Magna el 4 de febrero. Trae tu credencial y llega con tiempo para firmar la lista de asistencia.`;
-    $("upBox").hidden = pay !== "Transferencia"; $("upOk").hidden = true; $("upErr").textContent = ""; $("upBtn").hidden = false; $("tFile").value = "";
+    $("tNext").textContent = `Ahora paga $${PRICE} con Mercado Pago y sube aquí la captura de tu pago. El 4 de febrero nos vemos en la Terraza de Rectoría; trae tu credencial para firmar la lista.`;
+    $("upBox").hidden = false; $("upOk").hidden = true; $("upErr").textContent = ""; $("upBtn").hidden = false; $("tFile").value = "";
     $("ticketFields").hidden = true; $("tOk").classList.add("show");
   } catch (x) {
     err.textContent = MSG[x.message] || "No se pudo registrar tu boleto. Revisa tu conexión e intenta de nuevo.";
@@ -547,7 +543,10 @@ $("earlyForm").addEventListener("submit", async e => {
 });
 
 paint();
+try { history.scrollRestoration = "manual"; } catch {}
+if (location.hash && location.hash !== "#congreso") history.replaceState(null, "", location.pathname + location.search);
 route();
+window.scrollTo(0, 0);
 refresh();
 }
 </script>
